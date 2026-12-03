@@ -1,0 +1,14 @@
+{
+  "name": "visual-context-platform",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev:web": "pnpm --dir apps/web start",
+    "build:web": "pnpm --dir apps/web build",
+    "lint:web": "pnpm --dir apps/web lint",
+    "test:web": "pnpm --dir apps/web test",
+    "dev:api": "python3 -m uvicorn app.main:app --reload --app-dir apps/api",
+    "test:api": "python3 -m pytest apps/api/tests",
+    "check": "pnpm lint:web && pnpm test:api"
+  }
+}
