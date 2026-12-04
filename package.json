@@ -8,6 +8,8 @@
     "build": "pnpm build:web && pnpm build:api",
     "test:web": "pnpm --dir apps/web test",
     "dev:api": ".venv/bin/python -m uvicorn app.main:app --reload --app-dir apps/api",
+    "db:upgrade": ".venv/bin/alembic upgrade head",
+    "db:current": ".venv/bin/alembic current",
     "test:api": ".venv/bin/python -m pytest apps/api/tests",
     "format:check": "prettier --check . && .venv/bin/python -m ruff format --check apps/api",
     "format:write": "prettier --write . && .venv/bin/python -m ruff format apps/api",
