@@ -7,7 +7,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     <main class="shell">
       <p class="eyebrow">Visual Context Platform</p>
       <h1>Visual knowledge for your image collections.</h1>
-      <p class="intro">The Angular application foundation is ready for authentication, collections, image processing, and grounded chat.</p>
+      <p class="intro">
+        The Angular application foundation is ready for authentication, collections, image
+        processing, and grounded chat.
+      </p>
     </main>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -3,12 +3,23 @@
   "private": true,
   "packageManager": "pnpm@10.33.0",
   "scripts": {
+    "dev": "node scripts/dev.mjs",
     "dev:web": "pnpm --dir apps/web start",
-    "build:web": "pnpm --dir apps/web build",
-    "lint:web": "pnpm --dir apps/web lint",
+    "build": "pnpm build:web && pnpm build:api",
     "test:web": "pnpm --dir apps/web test",
     "dev:api": ".venv/bin/python -m uvicorn app.main:app --reload --app-dir apps/api",
     "test:api": ".venv/bin/python -m pytest apps/api/tests",
-    "check": "pnpm lint:web && pnpm test:api"
+    "format:check": "prettier --check .",
+    "format:write": "prettier --write .",
+    "lint:web": "pnpm --dir apps/web lint",
+    "lint:api": ".venv/bin/python -m ruff check apps/api",
+    "typecheck:web": "pnpm --dir apps/web exec tsc -p tsconfig.app.json --noEmit",
+    "typecheck:api": ".venv/bin/python -m mypy apps/api/app apps/api/tests",
+    "build:web": "pnpm --dir apps/web build",
+    "build:api": ".venv/bin/python -m compileall -q apps/api/app",
+    "check": "pnpm format:check && pnpm lint:web && pnpm lint:api && pnpm typecheck:web && pnpm typecheck:api && pnpm test:api && pnpm build:web && pnpm build:api"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
   }
 }

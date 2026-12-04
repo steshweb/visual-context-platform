@@ -1,0 +1,10 @@
+node_modules/
+.pnpm-store/
+.angular/
+dist/
+coverage/
+.venv/
+__pycache__/
+*.egg-info/
+.git/
+pnpm-lock.yaml

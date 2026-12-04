@@ -61,13 +61,14 @@ visual-context-platform/
 
 ## Local development
 
-The frontend and API are independent applications. Once dependencies are installed, run them in separate terminals:
+The frontend and API are independent applications. Once dependencies are installed, run both with one command:
 
 ```bash
 pnpm install
-pnpm dev:web
-pnpm dev:api
+pnpm dev
 ```
+
+Alternatively, run them separately with `pnpm dev:web` and `pnpm dev:api`.
 
 The Angular application runs on `http://localhost:4200`. The API runs on `http://localhost:8000`; its health endpoint is `http://localhost:8000/api/health`.
 
