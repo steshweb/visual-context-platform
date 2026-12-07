@@ -1,10 +1,12 @@
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.auth.routes import router as auth_router
 from app.db.session import get_db_session
 
 DatabaseSession = Annotated[AsyncSession, Depends(get_db_session)]
@@ -13,6 +15,19 @@ app = FastAPI(
     title="Visual Context Platform API",
     version="0.1.0",
 )
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:4200",
+        "http://127.0.0.1:4200",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+app.include_router(auth_router)
 
 
 @app.get("/api/health", tags=["health"])
