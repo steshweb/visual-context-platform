@@ -10,6 +10,7 @@
     "dev:api": ".venv/bin/python -m uvicorn app.main:app --reload --app-dir apps/api",
     "db:upgrade": ".venv/bin/alembic upgrade head",
     "db:current": ".venv/bin/alembic current",
+    "db:revision": "node scripts/db-revision.mjs",
     "test:api": ".venv/bin/python -m pytest apps/api/tests",
     "format:check": "prettier --check . && .venv/bin/python -m ruff format --check apps/api",
     "format:write": "prettier --write . && .venv/bin/python -m ruff format apps/api",
@@ -18,7 +19,7 @@
     "typecheck:web": "pnpm --dir apps/web exec tsc -p tsconfig.app.json --noEmit",
     "typecheck:api": ".venv/bin/python -m mypy apps/api/app apps/api/tests",
     "build:web": "pnpm --dir apps/web build",
-    "build:api": ".venv/bin/python -m compileall -q apps/api/app",
+    "build:api": ".venv/bin/python -m compileall -q apps/api",
     "check:web": "prettier --check apps/web && pnpm lint:web && pnpm typecheck:web && pnpm build:web",
     "check:api": ".venv/bin/python -m ruff format --check apps/api && pnpm lint:api && pnpm typecheck:api && pnpm test:api && pnpm build:api",
     "check": "pnpm format:check && pnpm lint:web && pnpm lint:api && pnpm typecheck:web && pnpm typecheck:api && pnpm test:api && pnpm build:web && pnpm build:api"
