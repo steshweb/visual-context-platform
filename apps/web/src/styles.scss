@@ -37,3 +37,256 @@ h1 {
   font-size: 1.1rem;
   line-height: 1.6;
 }
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.auth-page,
+.dashboard-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(2rem, 8vw, 7rem) clamp(1.25rem, 7vw, 7rem);
+  background: radial-gradient(circle at top right, #28346e, #0d1020 58%);
+}
+
+.auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+  align-items: center;
+  gap: clamp(2rem, 8vw, 9rem);
+}
+
+.auth-intro {
+  max-width: 680px;
+}
+
+.auth-intro h1 {
+  margin: 1rem 0;
+  font-size: 2.375rem;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.dashboard-page h1 {
+  margin: 1rem 0;
+  font-size: 2.375rem;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.eyebrow {
+  color: #a8b6ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.intro-copy {
+  max-width: 540px;
+  color: #b9c0d6;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.auth-card {
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  background: rgba(19, 24, 48, 0.78);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(1rem);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.auth-tabs a {
+  padding: 0.7rem;
+  border-radius: 0.55rem;
+  color: #9fa8c6;
+  text-align: center;
+  text-decoration: none;
+}
+
+.auth-tabs a.active {
+  color: #101426;
+  background: #dce2ff;
+}
+
+.auth-heading {
+  margin: 2rem 0 1.5rem;
+}
+
+.auth-heading h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+}
+
+.auth-heading p {
+  margin: 0;
+  color: #aeb7d0;
+}
+
+.auth-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 0.45rem;
+  color: #d9def0;
+  font-size: 0.9rem;
+}
+
+.auth-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.65rem;
+  outline: none;
+  color: #eef2ff;
+  background: rgba(6, 9, 22, 0.45);
+}
+
+.auth-form input:focus {
+  border-color: #a8b6ff;
+  box-shadow: 0 0 0 3px rgba(168, 182, 255, 0.16);
+}
+
+.password-field {
+  position: relative;
+  display: block;
+}
+
+.password-field input {
+  padding-right: 4.2rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  padding: 0;
+  border: 0;
+  color: #a8b6ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: transparent;
+  transform: translateY(-50%);
+}
+
+.primary-button,
+.secondary-button {
+  cursor: pointer;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 0.65rem;
+  font-weight: 700;
+}
+
+.primary-button {
+  margin-top: 0.4rem;
+  color: #101426;
+  background: #dce2ff;
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.secondary-button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: #e6eaff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.field-error,
+.form-error {
+  color: #ff9d9d;
+  font-size: 0.8rem;
+}
+
+.form-error {
+  margin: 0;
+}
+
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 1.5rem;
+}
+
+.dashboard-user {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.dashboard-user-label {
+  color: #9fa8c6;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dashboard-user strong {
+  overflow: hidden;
+  color: #eef2ff;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-content {
+  max-width: 680px;
+  margin-top: clamp(2rem, 8vw, 7rem);
+}
+
+@media (max-width: 800px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .auth-intro h1 {
+    font-size: 2rem;
+  }
+
+  .dashboard-page h1 {
+    font-size: 2rem;
+  }
+
+  .dashboard-page {
+    flex-direction: column;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+  }
+}
