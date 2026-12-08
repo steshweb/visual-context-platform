@@ -10,7 +10,7 @@ export class AuthService {
   private readonly accessTokenState = signal<string | null>(null);
   private readonly userState = signal<AuthUser | null>(null);
   private readonly loadingState = signal(true);
-  private initialized = false;
+  private initializationPromise: Promise<void> | null = null;
 
   readonly accessToken = this.accessTokenState.asReadonly();
   readonly user = this.userState.asReadonly();
@@ -19,9 +19,13 @@ export class AuthService {
   private readonly http = inject<HttpClient>(HttpClient);
 
   async initialize(): Promise<void> {
-    if (this.initialized) return;
-    this.initialized = true;
+    if (this.initializationPromise) return this.initializationPromise;
 
+    this.initializationPromise = this.loadInitialSession();
+    return this.initializationPromise;
+  }
+
+  private async loadInitialSession(): Promise<void> {
     try {
       const result = await firstValueFrom(
         this.http.post<AuthResponse>(`${API_BASE_URL}/auth/refresh`, {}),
