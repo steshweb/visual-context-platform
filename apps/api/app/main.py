@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.routes import router as auth_router
+from app.collections.routes import router as collections_router
 from app.db.session import get_db_session
 
 DatabaseSession = Annotated[AsyncSession, Depends(get_db_session)]
@@ -28,6 +29,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(auth_router)
+app.include_router(collections_router)
 
 
 @app.get("/api/health", tags=["health"])
